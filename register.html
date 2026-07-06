@@ -1,119 +1,580 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Registration</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaisuoyWeb - Premium Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              border: "hsl(var(--border))",
+              input: "hsl(var(--input))",
+              ring: "hsl(var(--ring))",
+              background: "hsl(var(--background))",
+              foreground: "hsl(var(--foreground))",
+              primary: {
+                DEFAULT: "hsl(var(--primary))",
+                foreground: "hsl(var(--primary-foreground))",
+              },
+              secondary: {
+                DEFAULT: "hsl(var(--secondary))",
+                foreground: "hsl(var(--secondary-foreground))",
+              },
+              destructive: {
+                DEFAULT: "hsl(var(--destructive))",
+                foreground: "hsl(var(--destructive-foreground))",
+              },
+              muted: {
+                DEFAULT: "hsl(var(--muted))",
+                foreground: "hsl(var(--muted-foreground))",
+              },
+              card: {
+                DEFAULT: "hsl(var(--card))",
+                foreground: "hsl(var(--card-foreground))",
+              },
+            },
+            borderRadius: {
+              lg: "var(--radius)",
+              md: "calc(var(--radius) - 2px)",
+              sm: "calc(var(--radius) - 4px)",
+            },
+            animation: {
+              "fade-in-up": "fadeInUp 0.6s ease-out forwards",
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              "spin-slow": "spin 3s linear infinite",
+            },
+            keyframes: {
+              fadeInUp: {
+                "0%": { opacity: 0, transform: "translateY(20px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      @layer base {
+        :root {
+          --background: 0 0% 100%;
+          --foreground: 222.2 84% 4.9%;
+          --card: 0 0% 100%;
+          --card-foreground: 222.2 84% 4.9%;
+          --primary: 221.2 83.2% 53.3%;
+          --primary-foreground: 210 40% 98%;
+          --secondary: 210 40% 96.1%;
+          --secondary-foreground: 222.2 47.4% 11.2%;
+          --muted: 210 40% 96.1%;
+          --muted-foreground: 215.4 16.3% 46.9%;
+          --destructive: 0 84.2% 60.2%;
+          --destructive-foreground: 210 40% 98%;
+          --border: 214.3 31.8% 91.4%;
+          --input: 214.3 31.8% 91.4%;
+          --ring: 221.2 83.2% 53.3%;
+          --radius: 0.75rem;
         }
+        .dark {
+          --background: 222.2 84% 4.9%;
+          --foreground: 210 40% 98%;
+          --card: 222.2 84% 4.9%;
+          --card-foreground: 210 40% 98%;
+          --primary: 217.2 91.2% 59.8%;
+          --primary-foreground: 222.2 47.4% 11.2%;
+          --secondary: 217.2 32.6% 17.5%;
+          --secondary-foreground: 210 40% 98%;
+          --muted: 217.2 32.6% 17.5%;
+          --muted-foreground: 215 20.2% 65.1%;
+          --destructive: 0 62.8% 30.6%;
+          --destructive-foreground: 210 40% 98%;
+          --border: 217.2 32.6% 17.5%;
+          --input: 217.2 32.6% 17.5%;
+          --ring: 212.7 26.8% 83.9%;
+        }
+      }
 
-        header {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 1em;
-        }
+      .glass {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
 
-        form {
-            max-width: 600px;
-            margin: 2em auto;
-            background-color: white;
-            padding: 2em;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
+      .dark .glass {
+        background: rgba(17, 24, 39, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
 
-        label {
-            display: block;
-            margin-bottom: 0.5em;
-        }
+      body {
+        @apply bg-background text-foreground antialiased;
+        background-image:
+          radial-gradient(
+            circle at top left,
+            rgba(59, 130, 246, 0.15),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(147, 51, 234, 0.15),
+            transparent 40%
+          );
+        background-attachment: fixed;
+      }
 
-        input, select, textarea {
-            width: 100%;
-            padding: 0.5em;
-            margin-bottom: 1em;
-            box-sizing: border-box;
-        }
+      .form-input {
+        @apply flex h-10 w-full rounded-md border border-input bg-background/50 px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200;
+      }
 
-        button, .cancel-button {
-            background-color: #4caf50;
-            color: white;
-            padding: 0.5em 1em;
-            border: none;
-            border-radius: 3px;
-            cursor: pointer;
-            margin-right: 1em;
-        }
-
-        button:hover, .cancel-button:hover {
-            background-color: #45a049;
-        }
-
-        .cancel-button {
-            background-color: #f44336;
-        }
-
-        .additional-info {
-            margin-top: 1em;
-            padding: 1em;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+      .form-label {
+        @apply text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 mb-2 block;
+      }
     </style>
-</head>
-<body>
-    <header>
-        <h1>User Registration</h1>
-    </header>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body
+    class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
+  >
+    <!-- Decorative Blobs -->
+    <div
+      class="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse-slow z-[-1]"
+    ></div>
+    <div
+      class="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-purple-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse-slow z-[-1]"
+      style="animation-delay: 2s"
+    ></div>
 
-    <form>
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required>
+    <!-- Theme Toggle Floating -->
+    <button
+      id="theme-toggle"
+      class="absolute top-4 right-4 p-3 rounded-full glass hover:bg-secondary transition-colors shadow-lg z-50"
+      aria-label="Toggle theme"
+    >
+      <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+      <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+    </button>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
+    <!-- Back to Home -->
+    <a
+      href="index.html"
+      class="absolute top-4 left-4 p-3 rounded-full glass hover:bg-secondary transition-colors shadow-lg z-50 flex items-center gap-2 group"
+    >
+      <i
+        data-lucide="arrow-left"
+        class="w-5 h-5 group-hover:-translate-x-1 transition-transform"
+      ></i>
+      <span class="text-sm font-medium hidden sm:inline">Back</span>
+    </a>
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
-
-        <label for="confirmPassword">Confirm Password:</label>
-        <input type="password" id="confirmPassword" name="confirmPassword" required>
-
-        <label for="firstName">First Name:</label>
-        <input type="text" id="firstName" name="firstName" required>
-
-        <label for="lastName">Last Name:</label>
-        <input type="text" id="lastName" name="lastName" required>
-
-        <label for="gender">Gender:</label>
-        <select id="gender" name="gender" required>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-            <option value="other">Other</option>
-        </select>
-
-        <label for="birthdate">Date of Birth:</label>
-        <input type="date" id="birthdate" name="birthdate" required>
-
-        <label for="phone">Phone Number:</label>
-        <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="Format: 123-456-7890" required>
-
-        <label for="address">Address:</label>
-        <textarea id="address" name="address" rows="4" required></textarea>
-
-        <div class="additional-info">
-            <label for="additionalInfo">Additional Information:</label>
-            <textarea id="additionalInfo" name="additionalInfo" rows="4"></textarea>
+    <div class="w-full max-w-2xl animate-fade-in-up">
+      <div
+        class="glass rounded-2xl shadow-2xl overflow-hidden border border-border/50"
+      >
+        <!-- Header -->
+        <div class="p-8 pb-6 text-center border-b border-border/30">
+          <div
+            class="mx-auto w-12 h-12 rounded-xl bg-gradient-to-tr from-primary to-purple-600 flex items-center justify-center text-white shadow-lg shadow-primary/30 mb-4"
+          >
+            <i data-lucide="user-plus" class="w-6 h-6"></i>
+          </div>
+          <h1 class="text-2xl font-bold tracking-tight">Create an Account</h1>
+          <p class="text-sm text-muted-foreground mt-2">
+            Enter your details to join SaisuoyWeb's premium experience.
+          </p>
         </div>
 
-        <button type="submit">Register</button>
-        <button type="button" class="cancel-button">Cancel</button>
-    </form>
-</body>
-</html>
+        <!-- Form -->
+        <div class="p-8">
+          <form id="registrationForm" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- First Name -->
+              <div class="space-y-2">
+                <label for="firstName" class="form-label">First Name</label>
+                <div class="relative">
+                  <i
+                    data-lucide="user"
+                    class="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground"
+                  ></i>
+                  <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    class="form-input pl-9"
+                    placeholder="John"
+                    required
+                  />
+                </div>
+              </div>
 
+              <!-- Last Name -->
+              <div class="space-y-2">
+                <label for="lastName" class="form-label">Last Name</label>
+                <div class="relative">
+                  <i
+                    data-lucide="user"
+                    class="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground"
+                  ></i>
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    class="form-input pl-9"
+                    placeholder="Doe"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Username -->
+              <div class="space-y-2">
+                <label for="username" class="form-label">Username</label>
+                <div class="relative">
+                  <i
+                    data-lucide="at-sign"
+                    class="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground"
+                  ></i>
+                  <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="form-input pl-9"
+                    placeholder="johndoe123"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="space-y-2">
+                <label for="email" class="form-label">Email</label>
+                <div class="relative">
+                  <i
+                    data-lucide="mail"
+                    class="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground"
+                  ></i>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-input pl-9"
+                    placeholder="john@example.com"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Password -->
+              <div class="space-y-2">
+                <label for="password" class="form-label">Password</label>
+                <div class="relative">
+                  <i
+                    data-lucide="lock"
+                    class="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground"
+                  ></i>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-input pl-9"
+                    placeholder="••••••••"
+                    required
+                    minlength="8"
+                  />
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="space-y-2">
+                <label for="confirmPassword" class="form-label"
+                  >Confirm Password</label
+                >
+                <div class="relative">
+                  <i
+                    data-lucide="lock"
+                    class="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground"
+                  ></i>
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    class="form-input pl-9"
+                    placeholder="••••••••"
+                    required
+                    minlength="8"
+                  />
+                </div>
+                <p
+                  id="passwordError"
+                  class="text-xs text-destructive hidden mt-1"
+                >
+                  Passwords do not match.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Gender -->
+              <div class="space-y-2">
+                <label for="gender" class="form-label">Gender</label>
+                <div class="relative">
+                  <select
+                    id="gender"
+                    name="gender"
+                    class="form-input appearance-none bg-transparent"
+                    required
+                  >
+                    <option
+                      value=""
+                      disabled
+                      selected
+                      class="text-muted-foreground dark:bg-card"
+                    >
+                      Select gender
+                    </option>
+                    <option value="male" class="dark:bg-card">Male</option>
+                    <option value="female" class="dark:bg-card">Female</option>
+                    <option value="other" class="dark:bg-card">Other</option>
+                  </select>
+                  <i
+                    data-lucide="chevron-down"
+                    class="absolute right-3 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none"
+                  ></i>
+                </div>
+              </div>
+
+              <!-- Date of Birth -->
+              <div class="space-y-2">
+                <label for="birthdate" class="form-label">Date of Birth</label>
+                <div class="relative">
+                  <input
+                    type="date"
+                    id="birthdate"
+                    name="birthdate"
+                    class="form-input"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="space-y-2">
+              <label for="phone" class="form-label">Phone Number</label>
+              <div class="relative">
+                <i
+                  data-lucide="phone"
+                  class="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground"
+                ></i>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="form-input pl-9"
+                  pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                  placeholder="123-456-7890"
+                  required
+                  title="Format: 123-456-7890"
+                />
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="space-y-2">
+              <label for="address" class="form-label">Address</label>
+              <textarea
+                id="address"
+                name="address"
+                class="form-input min-h-[80px] resize-none"
+                placeholder="123 Main St, City, Country"
+                required
+              ></textarea>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="space-y-2">
+              <label
+                for="additionalInfo"
+                class="form-label text-muted-foreground flex items-center gap-2 cursor-pointer"
+                onclick="
+                  document
+                    .getElementById('addInfoWrapper')
+                    .classList.toggle('hidden')
+                "
+              >
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Additional
+                Information (Optional)
+              </label>
+              <div id="addInfoWrapper" class="hidden animate-fade-in-up mt-2">
+                <textarea
+                  id="additionalInfo"
+                  name="additionalInfo"
+                  class="form-input min-h-[80px] resize-y"
+                  placeholder="Anything else we should know?"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div
+              class="flex flex-col sm:flex-row gap-4 pt-4 border-t border-border/30"
+            >
+              <button
+                type="submit"
+                id="submitBtn"
+                class="inline-flex h-10 flex-1 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+              >
+                <span id="submitText">Register Account</span>
+                <i
+                  data-lucide="loader-2"
+                  id="submitLoader"
+                  class="w-4 h-4 ml-2 animate-spin hidden"
+                ></i>
+              </button>
+              <button
+                type="button"
+                onclick="window.location.href = 'index.html'"
+                class="inline-flex h-10 sm:w-1/3 items-center justify-center rounded-md border border-input bg-background/50 hover:bg-destructive hover:text-destructive-foreground hover:border-destructive px-8 text-sm font-medium shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+
+          <!-- Success State (Hidden by default) -->
+          <div
+            id="successState"
+            class="hidden flex-col items-center justify-center py-8 text-center animate-fade-in-up"
+          >
+            <div
+              class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center text-green-500 mb-4"
+            >
+              <i data-lucide="check-circle" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Registration Successful!</h2>
+            <p class="text-muted-foreground mb-6">
+              Welcome aboard. Your premium account has been created
+              successfully.
+            </p>
+            <a
+              href="index.html"
+              class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            >
+              Return to Dashboard
+            </a>
+          </div>
+        </div>
+
+        <!-- Footer text -->
+        <div class="bg-muted/30 p-4 text-center border-t border-border/30">
+          <p class="text-xs text-muted-foreground">
+            By registering, you agree to our
+            <a href="index.html" class="underline hover:text-primary"
+              >Terms of Service</a
+            >
+            and
+            <a href="index.html" class="underline hover:text-primary">Privacy Policy</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Theme Toggle Logic
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      const html = document.documentElement;
+
+      if (
+        localStorage.theme === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        html.classList.add("dark");
+      } else {
+        html.classList.remove("dark");
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        html.classList.toggle("dark");
+        if (html.classList.contains("dark")) {
+          localStorage.theme = "dark";
+        } else {
+          localStorage.theme = "light";
+        }
+      });
+
+      // Form Validation & Mock Submission
+      const form = document.getElementById("registrationForm");
+      const password = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirmPassword");
+      const passwordError = document.getElementById("passwordError");
+      const submitBtn = document.getElementById("submitBtn");
+      const submitText = document.getElementById("submitText");
+      const submitLoader = document.getElementById("submitLoader");
+      const successState = document.getElementById("successState");
+
+      // Phone number auto-formatting (basic)
+      const phoneInput = document.getElementById("phone");
+      phoneInput.addEventListener("input", function (e) {
+        var x = e.target.value
+          .replace(/\D/g, "")
+          .match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+        e.target.value = !x[2]
+          ? x[1]
+          : x[1] + "-" + x[2] + (x[3] ? "-" + x[3] : "");
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Validate Passwords Match
+        if (password.value !== confirmPassword.value) {
+          passwordError.classList.remove("hidden");
+          confirmPassword.classList.add(
+            "border-destructive",
+            "focus-visible:ring-destructive",
+          );
+          return;
+        } else {
+          passwordError.classList.add("hidden");
+          confirmPassword.classList.remove(
+            "border-destructive",
+            "focus-visible:ring-destructive",
+          );
+        }
+
+        // Simulate API Call / Mock Data Submission
+        submitBtn.disabled = true;
+        submitText.textContent = "Processing...";
+        submitLoader.classList.remove("hidden");
+
+        setTimeout(() => {
+          // Hide form, show success state
+          form.classList.add("hidden");
+          successState.classList.remove("hidden");
+          successState.classList.add("flex");
+        }, 1500); // 1.5s simulated loading
+      });
+
+      // Clear password error on input
+      confirmPassword.addEventListener("input", () => {
+        if (password.value === confirmPassword.value) {
+          passwordError.classList.add("hidden");
+          confirmPassword.classList.remove(
+            "border-destructive",
+            "focus-visible:ring-destructive",
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

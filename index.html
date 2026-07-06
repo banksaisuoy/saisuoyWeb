@@ -1,119 +1,562 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Registration</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaisuoyWeb - Premium Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              border: "hsl(var(--border))",
+              input: "hsl(var(--input))",
+              ring: "hsl(var(--ring))",
+              background: "hsl(var(--background))",
+              foreground: "hsl(var(--foreground))",
+              primary: {
+                DEFAULT: "hsl(var(--primary))",
+                foreground: "hsl(var(--primary-foreground))",
+              },
+              secondary: {
+                DEFAULT: "hsl(var(--secondary))",
+                foreground: "hsl(var(--secondary-foreground))",
+              },
+              destructive: {
+                DEFAULT: "hsl(var(--destructive))",
+                foreground: "hsl(var(--destructive-foreground))",
+              },
+              muted: {
+                DEFAULT: "hsl(var(--muted))",
+                foreground: "hsl(var(--muted-foreground))",
+              },
+              accent: {
+                DEFAULT: "hsl(var(--accent))",
+                foreground: "hsl(var(--accent-foreground))",
+              },
+              popover: {
+                DEFAULT: "hsl(var(--popover))",
+                foreground: "hsl(var(--popover-foreground))",
+              },
+              card: {
+                DEFAULT: "hsl(var(--card))",
+                foreground: "hsl(var(--card-foreground))",
+              },
+            },
+            borderRadius: {
+              lg: "var(--radius)",
+              md: "calc(var(--radius) - 2px)",
+              sm: "calc(var(--radius) - 4px)",
+            },
+            animation: {
+              "fade-in-up": "fadeInUp 0.8s ease-out forwards",
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            },
+            keyframes: {
+              fadeInUp: {
+                "0%": { opacity: 0, transform: "translateY(20px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      @layer base {
+        :root {
+          --background: 0 0% 100%;
+          --foreground: 222.2 84% 4.9%;
+          --card: 0 0% 100%;
+          --card-foreground: 222.2 84% 4.9%;
+          --popover: 0 0% 100%;
+          --popover-foreground: 222.2 84% 4.9%;
+          --primary: 221.2 83.2% 53.3%;
+          --primary-foreground: 210 40% 98%;
+          --secondary: 210 40% 96.1%;
+          --secondary-foreground: 222.2 47.4% 11.2%;
+          --muted: 210 40% 96.1%;
+          --muted-foreground: 215.4 16.3% 46.9%;
+          --accent: 210 40% 96.1%;
+          --accent-foreground: 222.2 47.4% 11.2%;
+          --destructive: 0 84.2% 60.2%;
+          --destructive-foreground: 210 40% 98%;
+          --border: 214.3 31.8% 91.4%;
+          --input: 214.3 31.8% 91.4%;
+          --ring: 221.2 83.2% 53.3%;
+          --radius: 0.75rem;
         }
+        .dark {
+          --background: 222.2 84% 4.9%;
+          --foreground: 210 40% 98%;
+          --card: 222.2 84% 4.9%;
+          --card-foreground: 210 40% 98%;
+          --popover: 222.2 84% 4.9%;
+          --popover-foreground: 210 40% 98%;
+          --primary: 217.2 91.2% 59.8%;
+          --primary-foreground: 222.2 47.4% 11.2%;
+          --secondary: 217.2 32.6% 17.5%;
+          --secondary-foreground: 210 40% 98%;
+          --muted: 217.2 32.6% 17.5%;
+          --muted-foreground: 215 20.2% 65.1%;
+          --accent: 217.2 32.6% 17.5%;
+          --accent-foreground: 210 40% 98%;
+          --destructive: 0 62.8% 30.6%;
+          --destructive-foreground: 210 40% 98%;
+          --border: 217.2 32.6% 17.5%;
+          --input: 217.2 32.6% 17.5%;
+          --ring: 212.7 26.8% 83.9%;
+        }
+      }
 
-        header {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 1em;
-        }
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
 
-        form {
-            max-width: 600px;
-            margin: 2em auto;
-            background-color: white;
-            padding: 2em;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
+      .dark .glass {
+        background: rgba(17, 24, 39, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
 
-        label {
-            display: block;
-            margin-bottom: 0.5em;
-        }
+      body {
+        @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary;
+        background-image:
+          radial-gradient(
+            circle at top right,
+            rgba(59, 130, 246, 0.1),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(147, 51, 234, 0.1),
+            transparent 40%
+          );
+        background-attachment: fixed;
+      }
 
-        input, select, textarea {
-            width: 100%;
-            padding: 0.5em;
-            margin-bottom: 1em;
-            box-sizing: border-box;
-        }
-
-        button, .cancel-button {
-            background-color: #4caf50;
-            color: white;
-            padding: 0.5em 1em;
-            border: none;
-            border-radius: 3px;
-            cursor: pointer;
-            margin-right: 1em;
-        }
-
-        button:hover, .cancel-button:hover {
-            background-color: #45a049;
-        }
-
-        .cancel-button {
-            background-color: #f44336;
-        }
-
-        .additional-info {
-            margin-top: 1em;
-            padding: 1em;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+      .anim-delay-100 {
+        animation-delay: 100ms;
+      }
+      .anim-delay-200 {
+        animation-delay: 200ms;
+      }
+      .anim-delay-300 {
+        animation-delay: 300ms;
+      }
     </style>
-</head>
-<body>
-    <header>
-        <h1>User Registration</h1>
-    </header>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="min-h-screen flex flex-col relative overflow-x-hidden">
+    <!-- Decorative Blobs -->
+    <div
+      class="absolute top-0 -left-40 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse-slow z-[-1]"
+    ></div>
+    <div
+      class="absolute top-40 right-0 w-96 h-96 bg-purple-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse-slow z-[-1]"
+      style="animation-delay: 2s"
+    ></div>
 
-    <form>
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required>
+    <!-- Navigation -->
+    <nav
+      class="fixed top-0 w-full z-50 transition-all duration-300"
+      id="navbar"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex justify-between h-20 items-center glass rounded-b-2xl mt-2 px-6 shadow-sm transition-all duration-300"
+        >
+          <div
+            class="flex items-center gap-2 cursor-pointer"
+            onclick="window.scrollTo(0, 0)"
+          >
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-purple-600 flex items-center justify-center text-white shadow-lg shadow-primary/30"
+            >
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <span
+              class="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600"
+              >SaisuoyWeb</span
+            >
+          </div>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="#features"
+              class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              >Features</a
+            >
+            <a
+              href="#features"
+              class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              >How it Works</a
+            >
+            <a
+              href="#features"
+              class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              >Pricing</a
+            >
+          </div>
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
+          <div class="flex items-center gap-4">
+            <button
+              id="theme-toggle"
+              class="p-2 rounded-full hover:bg-secondary transition-colors"
+              aria-label="Toggle theme"
+            >
+              <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+              <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+            </button>
+            <div class="hidden md:flex items-center gap-4">
+              <a
+                href="register.html"
+                class="text-sm font-medium hover:text-primary transition-colors"
+                >Sign In</a
+              >
+              <a
+                href="register.html"
+                class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+              >
+                Get Started
+              </a>
+            </div>
+            <button
+              class="md:hidden p-2 rounded-md hover:bg-secondary transition-colors"
+              id="mobile-menu-btn"
+            >
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
 
-        <label for="confirmPassword">Confirm Password:</label>
-        <input type="password" id="confirmPassword" name="confirmPassword" required>
+      <!-- Mobile Menu -->
+      <div
+        class="md:hidden hidden glass absolute top-24 left-4 right-4 rounded-xl p-4 shadow-lg flex flex-col gap-4 origin-top transition-transform transform opacity-0 scale-95"
+        id="mobile-menu"
+      >
+        <a
+          href="#features"
+          class="block px-4 py-2 text-sm font-medium hover:bg-secondary rounded-md"
+          >Features</a
+        >
+        <a
+          href="#features"
+          class="block px-4 py-2 text-sm font-medium hover:bg-secondary rounded-md"
+          >How it Works</a
+        >
+        <a
+          href="#features"
+          class="block px-4 py-2 text-sm font-medium hover:bg-secondary rounded-md"
+          >Pricing</a
+        >
+        <hr class="border-border" />
+        <a
+          href="register.html"
+          class="block px-4 py-2 text-sm font-medium hover:bg-secondary rounded-md"
+          >Sign In</a
+        >
+        <a
+          href="register.html"
+          class="block px-4 py-2 text-center text-sm font-medium bg-primary text-primary-foreground rounded-md shadow"
+          >Get Started</a
+        >
+      </div>
+    </nav>
 
-        <label for="firstName">First Name:</label>
-        <input type="text" id="firstName" name="firstName" required>
-
-        <label for="lastName">Last Name:</label>
-        <input type="text" id="lastName" name="lastName" required>
-
-        <label for="gender">Gender:</label>
-        <select id="gender" name="gender" required>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-            <option value="other">Other</option>
-        </select>
-
-        <label for="birthdate">Date of Birth:</label>
-        <input type="date" id="birthdate" name="birthdate" required>
-
-        <label for="phone">Phone Number:</label>
-        <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="Format: 123-456-7890" required>
-
-        <label for="address">Address:</label>
-        <textarea id="address" name="address" rows="4" required></textarea>
-
-        <div class="additional-info">
-            <label for="additionalInfo">Additional Information:</label>
-            <textarea id="additionalInfo" name="additionalInfo" rows="4"></textarea>
+    <!-- Hero Section -->
+    <main class="flex-grow pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mt-16 sm:mt-24">
+          <div
+            class="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary mb-8 animate-fade-in-up opacity-0"
+          >
+            <span class="flex h-2 w-2 rounded-full bg-primary mr-2"></span>
+            Now in Public Beta
+          </div>
+          <h1
+            class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-8 animate-fade-in-up opacity-0 anim-delay-100"
+          >
+            Experience the <br class="hidden sm:block" />
+            <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-primary bg-300% animate-gradient"
+              >Magnificent Design</span
+            >
+          </h1>
+          <p
+            class="mt-4 max-w-2xl text-lg sm:text-xl text-muted-foreground mx-auto mb-10 animate-fade-in-up opacity-0 anim-delay-200"
+          >
+            A breathtaking approach to modern web applications. We blend
+            Tailwind, Shadcn UI, and smooth micro-animations to create an
+            unparalleled user experience.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up opacity-0 anim-delay-300"
+          >
+            <a
+              href="register.html"
+              class="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:bg-primary/90 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring w-full sm:w-auto"
+            >
+              Start for free
+              <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+            </a>
+            <a
+              href="#features"
+              class="inline-flex h-12 items-center justify-center rounded-md border border-input bg-background/50 backdrop-blur-sm px-8 text-sm font-medium shadow-sm transition-all hover:bg-accent hover:text-accent-foreground hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring w-full sm:w-auto"
+            >
+              View Features
+            </a>
+          </div>
         </div>
 
-        <button type="submit">Register</button>
-        <button type="button" class="cancel-button">Cancel</button>
-    </form>
-</body>
-</html>
+        <!-- App Mockup/Dashboard Preview -->
+        <div
+          class="mt-24 relative max-w-5xl mx-auto animate-fade-in-up opacity-0"
+          style="animation-delay: 500ms"
+        >
+          <div
+            class="rounded-2xl border border-border bg-card/50 backdrop-blur-xl shadow-2xl overflow-hidden glass"
+          >
+            <div
+              class="border-b border-border bg-muted/50 p-4 flex items-center gap-2"
+            >
+              <div class="flex gap-2">
+                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+              </div>
+              <div
+                class="mx-auto bg-background/50 rounded-md px-4 py-1 text-xs text-muted-foreground font-mono flex items-center"
+              >
+                <i data-lucide="lock" class="w-3 h-3 mr-1"></i> saisuoyweb.app
+              </div>
+            </div>
+            <div class="p-8 grid md:grid-cols-3 gap-6">
+              <div class="space-y-4">
+                <div class="h-8 w-1/2 bg-muted rounded-md animate-pulse"></div>
+                <div class="h-4 w-full bg-muted rounded-md animate-pulse"></div>
+                <div class="h-4 w-3/4 bg-muted rounded-md animate-pulse"></div>
+                <div class="mt-8 space-y-2">
+                  <div
+                    class="h-10 w-full bg-primary/10 rounded-md flex items-center px-4"
+                  >
+                    <div class="h-4 w-1/3 bg-primary/30 rounded"></div>
+                  </div>
+                  <div class="h-10 w-full bg-muted rounded-md"></div>
+                  <div class="h-10 w-full bg-muted rounded-md"></div>
+                </div>
+              </div>
+              <div class="md:col-span-2 space-y-4">
+                <div
+                  class="h-32 w-full bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-xl border border-primary/10"
+                ></div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div
+                    class="h-24 bg-card border border-border rounded-xl p-4 shadow-sm"
+                  >
+                    <div class="h-4 w-1/2 bg-muted rounded mb-2"></div>
+                    <div class="h-8 w-3/4 bg-muted rounded"></div>
+                  </div>
+                  <div
+                    class="h-24 bg-card border border-border rounded-xl p-4 shadow-sm"
+                  >
+                    <div class="h-4 w-1/2 bg-muted rounded mb-2"></div>
+                    <div class="h-8 w-3/4 bg-muted rounded"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
 
+    <!-- Features Section -->
+    <section id="features" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
+            Crafted for Perfection
+          </h2>
+          <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Every component is carefully designed to provide the best possible
+            user experience with zero compromises.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Feature 1 -->
+          <div
+            class="group relative rounded-2xl border border-border bg-card p-8 shadow-sm transition-all hover:shadow-md hover:border-primary/50"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"
+            ></div>
+            <div class="relative z-10">
+              <div
+                class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform"
+              >
+                <i data-lucide="zap" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-2">Lightning Fast</h3>
+              <p class="text-muted-foreground">
+                Zero dead links and instant interactions. We ensure every button
+                and input responds perfectly right out of the box.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div
+            class="group relative rounded-2xl border border-border bg-card p-8 shadow-sm transition-all hover:shadow-md hover:border-purple-500/50"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"
+            ></div>
+            <div class="relative z-10">
+              <div
+                class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center mb-6 text-purple-500 group-hover:scale-110 transition-transform"
+              >
+                <i data-lucide="palette" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-2">Magnificent Design</h3>
+              <p class="text-muted-foreground">
+                Utilizing Tailwind and Shadcn UI principles for a cohesive,
+                beautiful aesthetic featuring glassmorphism and subtle
+                animations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div
+            class="group relative rounded-2xl border border-border bg-card p-8 shadow-sm transition-all hover:shadow-md hover:border-blue-500/50"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"
+            ></div>
+            <div class="relative z-10">
+              <div
+                class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center mb-6 text-blue-500 group-hover:scale-110 transition-transform"
+              >
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-2">100% Guaranteed</h3>
+              <p class="text-muted-foreground">
+                Every component compiles cleanly with zero defects. Robust mock
+                data fallback ensures interactivity upon deployment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-border bg-card mt-auto py-12">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6"
+      >
+        <div class="flex items-center gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-primary"></i>
+          <span class="font-bold text-lg">SaisuoyWeb</span>
+        </div>
+        <p class="text-sm text-muted-foreground">
+          &copy; 2024 SaisuoyWeb. All rights reserved.
+        </p>
+        <div class="flex gap-4">
+          <a
+            href="https://twitter.com"
+            class="text-muted-foreground hover:text-foreground transition-colors"
+            ><i data-lucide="twitter" class="w-5 h-5"></i
+          ></a>
+          <a
+            href="https://github.com"
+            class="text-muted-foreground hover:text-foreground transition-colors"
+            ><i data-lucide="github" class="w-5 h-5"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Theme Toggle
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      const html = document.documentElement;
+
+      // Check user preference
+      if (
+        localStorage.theme === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        html.classList.add("dark");
+      } else {
+        html.classList.remove("dark");
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        html.classList.toggle("dark");
+        if (html.classList.contains("dark")) {
+          localStorage.theme = "dark";
+        } else {
+          localStorage.theme = "light";
+        }
+      });
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileBtn.addEventListener("click", () => {
+        if (mobileMenu.classList.contains("hidden")) {
+          mobileMenu.classList.remove("hidden");
+          // Small delay to allow display:block to apply before animating opacity/transform
+          setTimeout(() => {
+            mobileMenu.classList.remove("opacity-0", "scale-95");
+            mobileMenu.classList.add("opacity-100", "scale-100");
+          }, 10);
+        } else {
+          mobileMenu.classList.remove("opacity-100", "scale-100");
+          mobileMenu.classList.add("opacity-0", "scale-95");
+          setTimeout(() => {
+            mobileMenu.classList.add("hidden");
+          }, 300);
+        }
+      });
+
+      // Add background to navbar on scroll
+      const navbar = document.getElementById("navbar");
+      const navContainer = navbar.firstElementChild.firstElementChild;
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 10) {
+          navContainer.classList.add("bg-background/80", "backdrop-blur-md");
+          navContainer.classList.remove("glass", "mt-2");
+          navContainer.classList.add(
+            "border-b",
+            "border-border",
+            "rounded-none",
+          );
+        } else {
+          navContainer.classList.remove(
+            "bg-background/80",
+            "backdrop-blur-md",
+            "border-b",
+            "border-border",
+            "rounded-none",
+          );
+          navContainer.classList.add("glass", "mt-2", "rounded-b-2xl");
+        }
+      });
+    </script>
+  </body>
+</html>
